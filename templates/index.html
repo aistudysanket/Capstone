@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Loan Approval Predictor</title>
+    <script src="/static/app.js" defer></script>
+
+    <style>
+        :root {
+            --bg-color: #f7f7f7;
+            --card-bg: #ffffff;
+            --text-color: #000000;
+            --input-bg: #ffffff;
+            --border-color: #cccccc;
+            --help-color: #666666;
+            --button-bg: #007bff;
+            --button-text: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --input-bg: #2a2a2a;
+            --border-color: #444444;
+            --help-color: #aaaaaa;
+            --button-bg: #0d6efd;
+            --button-text: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: 8px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        .theme-toggle {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        .help {
+            font-size: 12px;
+            color: var(--help-color);
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px;
+            width: 30%;
+            cursor: pointer;
+            background: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            border-radius: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="theme-toggle">
+        <button onclick="toggleTheme()">🌗 Toggle Theme</button>
+    </div>
+
+    <h2>🏦 Bank Loan Approval Predictor</h2>
+
+    <label>Age</label>
+    <input id="age" type="number" placeholder="e.g. 35">
+    <div class="help">Applicant age in years (minimum 18)</div>
+
+    <label>Experience</label>
+    <input id="experience" type="number" placeholder="e.g. 10">
+    <div class="help">Total professional experience in years</div>
+
+    <label>Annual Income ($000)</label>
+    <input id="income" type="number" placeholder="e.g. 85">
+    <div class="help">Annual income in thousands (85 = $85,000)</div>
+
+    <label>Family Size</label>
+    <input id="family" type="number" placeholder="e.g. 3">
+    <div class="help">Number of dependents</div>
+
+    <label>Average Credit Card Spend</label>
+    <input id="ccavg" type="number" step="0.1" placeholder="e.g. 2.5">
+    <div class="help">Monthly credit card spend in $000</div>
+
+    <label>Education Level</label>
+    <select id="education">
+        <option value="1">Undergraduate</option>
+        <option value="2">Graduate</option>
+        <option value="3">Professional</option>
+    </select>
+
+    <label>Mortgage Amount</label>
+    <input id="mortgage" type="number" placeholder="e.g. 0">
+
+    <label>Securities Account</label>
+    <select id="securities">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <label>CD Account</label>
+    <select id="cd">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <label>Online Banking</label>
+    <select id="online">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <label>Credit Card</label>
+    <select id="creditcard">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+
+    <div class="btn-group">  
+        <button onclick="predict()">MPC - Predict</button>      
+        <button onclick="predict_keras()">Keras - Predict</button>
+        <button onclick="clearForm()">Clear All</button>
+    </div>
+
+    <div id="result"></div>
+
+</div>
+
+</body>
+</html>
